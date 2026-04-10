@@ -39,36 +39,7 @@ npm run dev
 ```
 
 - Frontend: http://localhost:5173
-- Backend API: http://localhost:3001
 
-## Project Structure
-
-```
-├── backend/
-│   ├── src/
-│   │   ├── index.js                 # Express server
-│   │   ├── routes/scan.js           # POST /api/scan
-│   │   ├── scanners/funnelScanner.js # Puppeteer engine
-│   │   └── utils/
-│   │       ├── scoring.js           # Weighted 0-100 score
-│   │       └── suggestions.js       # Fix recommendations
-└── frontend/
-    └── src/
-        ├── App.jsx
-        ├── hooks/useHistory.js       # localStorage history
-        ├── utils/pdfExport.js        # jsPDF export
-        └── components/
-            ├── ScoreRing.jsx
-            ├── StatusBadge.jsx
-            ├── URLInput.jsx
-            ├── ScanProgress.jsx
-            ├── SummaryHeader.jsx
-            ├── ResultsTable.jsx
-            ├── SuggestionsPanel.jsx
-            └── HistoryDrawer.jsx
-```
-
-## API
 
 ### POST /api/scan
 ```json

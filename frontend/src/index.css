@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #186d83;
+  --brand-light: #8dd5bc;
+  --brand-dark: #0e4a5a;
+
+  /* Improved color palette — readable, high contrast */
+  --bg-page:      #111827;   /* was #0a0d12 — lifted to slate-900 */
+  --bg-card:      #1a2332;   /* was #0d1520 — visible card surface */
+  --bg-card-alt:  #1e2a3a;   /* alternate row / hover */
+  --bg-nav:       #131d2bcc; /* nav with blur */
+  --bg-input:     #162030;   /* input fields */
+  --bg-drawer:    #141e2c;   /* history drawer */
+
+  --text-primary:   #f1f5f9;  /* near white — headings */
+  --text-secondary: #cbd5e1;  /* slate-300 — body text */
+  --text-muted:     #94a3b8;  /* slate-400 — labels */
+  --text-faint:     #64748b;  /* slate-500 — hints */
+
+  --border-subtle:  rgba(255,255,255,0.08);
+  --border-medium:  rgba(255,255,255,0.12);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1a2332; }
+::-webkit-scrollbar-thumb { background: #2d4a5e; border-radius: 3px; }
+
+/* Score ring animation */
+@keyframes scoreRing {
+  from { stroke-dashoffset: 440; }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+.score-ring { animation: scoreRing 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+/* Pulse scan animation */
+@keyframes scanPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.scan-pulse { animation: scanPulse 1.5s ease-in-out infinite; }
+
+/* Slide-in rows */
+@keyframes slideInRow {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.row-enter { animation: slideInRow 0.3s ease forwards; }
+
+/* Grid noise overlay */
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Table row hover */
+tr.result-row:hover td { background: rgba(24,109,131,0.08) !important; }

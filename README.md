@@ -28,6 +28,9 @@ A full-stack QA + performance + marketing readiness scanner for funnel pages (Go
 - Node.js 18+
 - npm 8+
 
+Download Node.js: https://nodejs.org/en/download
+Update NPM with Command: npm install -g npm
+
 ## Quick Start
 
 ```bash
